@@ -1,6 +1,6 @@
 # C++ Borrowing Class
 
-`box<T>` owns an object. Use `.borrow()` for a non-owning view, `.copy()` for a separate object, and `.move()` to transfer ownership. This is a small C++ experiment, not a Rust-style borrow checker.
+**Completed scope:** A single-header C++ experiment with a runnable example and focused checks for borrowing, copying, ownership transfer, and empty owners. It is not a general-purpose borrow checker: callers must keep borrowed objects alive and avoid unchecked access to an empty owner. See the [completion record](COMPLETION.md) for the verified result and limits.
 
 ## Usage
 
