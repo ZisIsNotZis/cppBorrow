@@ -3,14 +3,14 @@
 #include<utility>
 #include<functional>
 template<class A,bool own=true> struct box{
-	box(){}
+	box():a(nullptr){}
 	box(const A& b):a(new A(b)){}
 	box(A& b):a(new A(std::move(b))){}
 	box(A&& b):box(b){}
 	box(A *b):a(b){}
 	box(const box<A>& b):a(new A(b.a)){}
 	box(box<A>& b):a(b.a){b.a=0;}
-	box(box<A>&& b):box(b.a){}
+	box(box<A>&& b):box(b){}
 	~box(){delete a;}
 	box<A,false> borrow() const{return box<A,false>(*a);}
 	box<A> move(){return box<A>(*this);}
